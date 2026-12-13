@@ -54,7 +54,10 @@ add_library(
   src/default_serial.cpp
   src/default_serial_factory.cpp
 )
-target_link_libraries(robotiq_driver atomic)
+# libatomic is a GCC runtime; clang/libc++ on macOS provides std::atomic without it.
+if(NOT APPLE)
+  target_link_libraries(robotiq_driver atomic)
+endif()
 target_include_directories(
   robotiq_driver
   PUBLIC
